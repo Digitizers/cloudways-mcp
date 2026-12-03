@@ -1,11 +1,11 @@
 ---
 name: cloudways-mcp
-version: 1.5.6
+version: 1.5.7
 license: MIT
 description: |
   Operational guide for managing Cloudways servers and applications, across one or several Cloudways accounts, via the official Cloudways MCP server (Cloudways' hosted MCP / Remote MCP, per their support docs).
-  Use whenever the user mentions Cloudways, a Cloudways server or app, server monitoring, app monitoring, bandwidth, disk usage, PHP/MySQL/traffic analytics, Varnish cache, app cloning, backups/restore on Cloudways, Git deployments on Cloudways, SSL/Let's Encrypt on Cloudways, malware scans / Security Suite, staging sync, team members, AgencyOS client billing, or running an audit/onboarding on a Cloudways-hosted client site.
-  Network scope: the skill itself only talks to the Cloudways MCP server and the Cloudways API. The references also contain optional automation examples for the user to run themselves (cron/CI scripts calling api.cloudways.com, and one that posts a health report to a Slack incoming webhook the user configures in SLACK_WEBHOOK_URL); the agent does not run them or send data anywhere else on its own.
+  Use when the user mentions Cloudways or a Cloudways server or app, including Cloudways monitoring, bandwidth, disk usage, PHP/MySQL/traffic analytics, Varnish cache, app cloning, backups/restore, Git deployments, SSL/Let's Encrypt, Security Suite malware scans, staging sync, team members, AgencyOS client billing, or an audit/onboarding of a Cloudways-hosted client site.
+  Network scope: the skill only uses the Cloudways MCP connection the user configured. Setup and automation recipes (cron, CI, webhooks) live in the repository docs for the user to run, not in this skill.
   Any write operation (start/stop/restart server, backup, restore, update CNAME, purge cache, change service state, git pull, SSL install/revoke, IP whitelist update, staging sync, team/billing changes, delete server/app) requires explicit confirmation of target server/app and intended action before execution.
 ---
 
@@ -30,7 +30,7 @@ Managing Cloudways infrastructure through the Cloudways MCP server.
 | Monitoring, status check, bandwidth, analytics | `references/workflows-monitoring.md` |
 | Cache clear, SSL, backup, restart, IP whitelist | `references/workflows-maintenance.md` |
 | New audit / onboarding a new client | `references/workflows-onboarding.md` |
-| Building an automated workflow for n8n/Make/Claude Code | `references/workflows-automation.md` |
+| Building an automated workflow for n8n/Make/Claude Code | automation recipes in the repository: https://github.com/Digitizers/cloudways-mcp/blob/main/docs/workflows-automation.md |
 | Multiple Cloudways accounts / multi-account configuration | the setup guide, Multi-account section (https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md, in the repository, not in this skill) |
 
 **Load only what's needed.** Maximum 2-3 references per task. If the user just asks "show me my servers", don't load the entire catalog — call `server_list` directly.
@@ -49,7 +49,7 @@ Managing Cloudways infrastructure through the Cloudways MCP server.
 
 5. **`server_delete`, `app_delete`, and `app_cname_delete` = immediate destruction in production.** Requires double confirmation (W!): of both the operation and the specific domain/application/server.
 
-6. **Credentials.** Each account authenticates with its own **Access Token** (case-sensitive `X-Access-Token` header; roles + legacy-key migration in the Authentication section below). Don't print tokens in responses. Don't mix credentials between accounts. If the user asks to see them, refer them to platform.cloudways.com → API section.
+6. **One connection per account.** Each Cloudways account is its own MCP connection, set up by the user. Never use one account's connection for another, and never repeat connection secrets in a reply; the user manages them at platform.cloudways.com.
 
 7. **Don't sweep the credential-returning tools.** `server_get`, `app_get` and `app_credentials` return master, database and SSH credentials inside their ordinary payloads. Running one of them over **every** server or **every** app pulls the account's secrets into the conversation, where they stay for the rest of it — and telling yourself to keep them out of the *report* comes too late to help. Use `server_list` / `app_list` for inventory; call the other three for a specific field nothing else returns, or for a task the user actually asked for.
    **But do not read "inventory" as "credential-free."** The live server describes `app_list` as returning “ID, label, application type, version, domain, **and credentials**”, and both list tools are built from the same `GET /server` payload that makes `server_get` a credential tool. What makes them the right choice is that they answer the inventory question in **one call per account or per server** instead of one per app — not that their responses are known to be clean. Take the IDs and the fields you came for; never paste a raw list response into a report, a ticket or an automation. And when a job requires that no credential enter the transcript **at all**, build the roster outside the conversation — the Cloudways Platform UI, or a direct `GET /server` piped through a field filter on your side — and bring back only ids and labels.
@@ -135,20 +135,13 @@ Wait for an explicit response. A literal "yes" only = confirmation. Implied cons
 
 ---
 
-## Authentication — quick overview
+## Connection — quick overview
 
-The official MCP is hosted at `https://mcp.cloudways.com/mcp/` and authenticates via two **case-sensitive** HTTP headers:
+The official MCP is hosted at `https://mcp.cloudways.com/mcp/`. The user sets up the connection; the endpoint, headers, client values and the legacy-key migration are in the setup guide (https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md).
 
-- `X-Access-Token` — a Cloudways **Access Token** generated in the platform
-- `X-Mcp-Host` — the client identifier (`claude-code` / `claude-desktop`; full list of official values in the setup guide (https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md))
+Cloudways connections are **role-based**: **READ** (look-ups only), **LIMITED** (selected endpoint groups), **FULL ACCESS** (everything, including destructive actions). Suggest READ for monitoring-only work. This platform-level control **complements** (does not replace) this skill's write-confirmation discipline — even FULL ACCESS has no per-tool gating at the MCP layer.
 
-Tokens are **role-based (RBAC)**: **READ** (look-ups only), **LIMITED** (selected endpoint groups), **FULL ACCESS** (everything, including destructive actions). Start new integrations with READ and escalate only when a connection must write. This platform-level control **complements** (does not replace) this skill's write-confirmation discipline — even FULL ACCESS has no per-tool gating at the MCP layer.
-
-> **Legacy:** the old `X-CW-Email` + `X-CW-Api-Key` API-key headers are deprecated — the API key stops working on **October 15, 2026** — and until migrated such connections retain unrestricted full-account access. Migration: the setup guide (https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md).
-
-Treat tokens like passwords and **never print them in responses**. If the user asks to see one, refer them to platform.cloudways.com.
-
-For the full connection, role guidance, and multi-account setup, see the setup guide (https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md).
+Never repeat connection secrets in a reply. If the user asks for one, refer them to platform.cloudways.com.
 
 ---
 
@@ -176,7 +169,7 @@ mcp__cloudways-internal__server_list
 
 - **IDs don't cross accounts.** A server_id / app_id you received from `mcp__cloudways-clientA` is valid **only** against clientA. Never take an ID from one account's response and pass it to a tool of another connection.
 - **Per-account confirmation.** A write confirmation on one account does not apply to another. Every write operation on a new account = a new confirmation block (including the account line).
-- **Credentials don't mix.** Each connection has its own Access Token. Don't assume the same credentials work on another account.
+- **Connections don't mix.** Each account has its own connection. Don't assume one account's connection works on another.
 
 ### Cross-account search (read only)
 

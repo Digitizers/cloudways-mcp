@@ -5,7 +5,7 @@
 ![OpenClaw Skill](https://img.shields.io/badge/OpenClaw-Skill-purple)
 ![Cloudways](https://img.shields.io/badge/Cloudways-MCP-2b6cb0)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
-![Version](https://img.shields.io/badge/version-1.5.6-blue)
+![Version](https://img.shields.io/badge/version-1.5.7-blue)
 
 A production-grade **Claude Code & OpenClaw skill** for managing [Cloudways](https://digitizer.li/cloudways) infrastructure through the official **Cloudways (Remote) MCP** — connect directly to the hosted server, run one or many accounts, with a safety rule on every write.
 
@@ -60,10 +60,10 @@ Use it solo for your own boxes; reach for Aura when you operate a fleet on clien
     ├── tools-catalog.md              # official tool catalog, tagged R / W / W!
     ├── workflows-monitoring.md       # monitoring scenarios (read-only)
     ├── workflows-maintenance.md      # maintenance scenarios (write — requires confirmation)
-    ├── workflows-onboarding.md       # audit/onboarding for a new client
-    └── workflows-automation.md       # n8n / Make / Claude Code headless / multi-account
+    └── workflows-onboarding.md       # audit/onboarding for a new client
 docs/                                 # setup for people, not shipped in the skill
 ├── installation.md                   # Claude connection (official MCP) + multi-account config
+├── workflows-automation.md           # n8n / Make / Claude Code headless / cron recipes
 └── ca-bundle-setup.md                # pinned CA bundle for the header check
 bridge/                               # pinned mcp-remote lockfile for Claude Desktop (npm ci)
 ```
