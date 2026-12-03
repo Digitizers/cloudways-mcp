@@ -1,5 +1,7 @@
 # Installation — Cloudways MCP Server
 
+> **User-run documentation.** The shell, curl and setup snippets in this file are examples for the user to review and run in their own environment. They are not executed by the agent as part of this skill.
+
 This skill targets the **official Cloudways (Remote) MCP** — a Cloudways-hosted MCP at `https://mcp.cloudways.com/mcp/` that you connect to directly, without self-hosting.
 
 > **Source of truth:** [How to Use Cloudways MCP Server for AI-Based Server Management](https://support.cloudways.com/en/articles/14654372-how-to-use-cloudways-mcp-server-for-ai-based-server-management). The endpoint, headers, and steps below are from that article; if Cloudways changes them, the article wins.
