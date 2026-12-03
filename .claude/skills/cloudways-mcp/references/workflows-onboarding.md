@@ -209,7 +209,7 @@ The official Cloudways MCP has no "list all backups" tool. `app_backup_status_ge
 
 ## Stage 6 — Reporting to the client
 
-The onboarding document must include (Hebrew):
+The onboarding document, in the user's language, must include:
 
 ### 1. Executive summary
 - How many servers, how many apps, rough monthly spend

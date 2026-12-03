@@ -1,6 +1,6 @@
 # Workflows — Automation & Integration
 
-> **User-run documentation.** The shell, curl and setup snippets in this file are examples for the user to review and run in their own environment. They are not executed by the agent as part of this skill.
+> **Automation recipes for people, kept outside the published skill.** Cron, CI, n8n/Make and webhook examples for the user to review and run in their own environment. The agent skill (`.claude/skills/cloudways-mcp`) does not include this file.
 
 How to build automations around the Cloudways MCP — connecting to n8n, Make.com, Claude Code, or cron jobs. Suitable for any infrastructure management stack.
 

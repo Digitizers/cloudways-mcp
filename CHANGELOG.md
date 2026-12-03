@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.7 - 2026-12-03
+
+From the re-verify of 1.5.6 (fail, 17 HIGH / 14 MEDIUM / 1 LOW, down from 122 findings in total, #30).
+
+- `references/workflows-automation.md` → `docs/workflows-automation.md` (repository only, linked by URL). Its cron, CI,
+  webhook, Slack and headless-model recipes were the source of most remaining HIGH and MEDIUM findings.
+- SKILL.md: the connection section describes roles and points at the setup guide instead of naming headers and tokens.
+  The rules are kept in shorter words: one connection per account, never mix accounts, never repeat connection secrets.
+  The description scopes its triggers to Cloudways, and the network-scope line now says the automation recipes are in the repository.
+- Onboarding report: "in the user's language" instead of a fixed language.
+
 ## 1.5.6 - 2026-12-03
 
 From the re-verify of 1.5.5 (`openclaw skills verify --version 1.5.5`: fail, 45 HIGH / 24 MEDIUM / 53 LOW, all from
