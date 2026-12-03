@@ -377,7 +377,7 @@ If you manage multiple Cloudways accounts (different clients, separate accounts)
 **Strategy:**
 
 1. **Account-per-client:** each client's credentials in a separate secrets-manager project (e.g. a vault project)
-2. **Connection per account:** one MCP connection per account in Claude, each with its own credentials (see `installation.md` → Multi-account configuration)
+2. **Connection per account:** one MCP connection per account in Claude, each with its own credentials (see the setup guide, https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md → Multi-account configuration)
 3. **n8n credentials:** define them in the n8n credentials store, not in the workflow
 4. **Make.com connections:** same thing in Make
 

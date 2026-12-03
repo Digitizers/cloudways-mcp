@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.6 - 2026-12-03
+
+From the re-verify of 1.5.5 (`openclaw skills verify --version 1.5.5`: fail, 45 HIGH / 24 MEDIUM / 53 LOW, all from
+setup documentation and the bundled lockfile, #30). Setup material for people moves out of the published skill:
+
+- `references/installation.md` → `docs/installation.md` (repository only). SKILL.md and the references link to it by URL.
+  It was the source of most HIGH findings: credential wording, `.mcp.json`, the client config-dir table, `rm -rf`.
+- `bridge/` (the pinned `mcp-remote` lockfile for Claude Desktop) → repository root `bridge/`. It is no longer in the
+  skill package, which removes the 53 LOW "unpinned dependencies" findings. Install steps now say `<repo-dir>/bridge`.
+- The pinned CA bundle commands from `workflows-maintenance.md` → `docs/ca-bundle-setup.md`, with the recorded digest.
+  The reasoning stays in the skill.
+
 ## 1.5.5 - 2026-12-03
 
 From `openclaw skills verify` on 1.5.4 (decision: fail, Digitizers/cloudways-mcp#30). The two real findings:

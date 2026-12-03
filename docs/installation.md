@@ -1,6 +1,6 @@
 # Installation — Cloudways MCP Server
 
-> **User-run documentation.** The shell, curl and setup snippets in this file are examples for the user to review and run in their own environment. They are not executed by the agent as part of this skill.
+> **Setup guide for people, kept outside the published skill.** The agent skill on ClawHub does not include this file or the bridge; both live in this repository. Clone or download the repository to run the steps below.
 
 This skill targets the **official Cloudways (Remote) MCP** — a Cloudways-hosted MCP at `https://mcp.cloudways.com/mcp/` that you connect to directly, without self-hosting.
 
@@ -80,8 +80,8 @@ Claude Desktop does not natively support remote HTTP MCP servers, so it uses the
 - **macOS:** `~/Library/Application Support/Claude/claude_desktop_config.json`
 - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
 
-**First, install the bridge from the lockfile shipped with this skill.** `bridge/` (beside
-this `references/` directory) carries a `package.json` and a `package-lock.json` covering **82
+**First, install the bridge from the lockfile in this repository.** `bridge/` (at the root of
+the repository, beside this `docs/` directory) carries a `package.json` and a `package-lock.json` covering **82
 entries — 81 packages, every one with an integrity hash**, plus the root. `npm ci` installs
 exactly what that lockfile names and resolves nothing of its own:
 
@@ -89,7 +89,7 @@ exactly what that lockfile names and resolves nothing of its own:
 # && throughout: a failed delete or copy must not reach npm ci, which would
 # then install from whatever lockfile is still there.
 rm -rf ~/.cloudways-mcp-bridge &&                    # see the note below
-  cp -R <skill-dir>/bridge ~/.cloudways-mcp-bridge &&
+  cp -R <repo-dir>/bridge ~/.cloudways-mcp-bridge &&
   cd ~/.cloudways-mcp-bridge && npm ci
 ```
 
@@ -104,7 +104,7 @@ $bridge = "$HOME\.cloudways-mcp-bridge"
 if (Test-Path -LiteralPath $bridge) {
   Remove-Item -LiteralPath $bridge -Recurse -Force -ErrorAction Stop
 }
-Copy-Item -LiteralPath <skill-dir>\bridge -Destination $bridge -Recurse -ErrorAction Stop
+Copy-Item -LiteralPath <repo-dir>\bridge -Destination $bridge -Recurse -ErrorAction Stop
 Set-Location -LiteralPath $bridge -ErrorAction Stop
 npm ci
 if ($LASTEXITCODE -ne 0) { throw "npm ci failed - the bridge is not installed" }
@@ -259,7 +259,7 @@ path is npm's documented layout and has not been exercised on a Windows machine.
 > it**: the ~80 transitive dependencies are resolved fresh whenever the npx cache is empty, so a
 > version published inside one of their ranges between now and your next launch executes in the
 > process holding your Access Token. Anyone who can run `npx` can run the `npm ci` above — it is
-> one command more against a lockfile that ships with this skill — so the fallback bought
+> one command more against the lockfile in this repository — so the fallback bought
 > convenience that was never worth its exposure. If `npm ci` fails, fix that (registry, proxy,
 > Node version) rather than reaching for a path that resolves at launch.
 
@@ -501,4 +501,4 @@ Then re-test with "Show me all my Cloudways projects" (`project_list`).
 ## Notes
 
 - This skill does **not** cover self-hosting an MCP server — the official hosted MCP is the supported path.
-- Tool names throughout this skill match the official articles' catalog (see `tools-catalog.md`). The **live** `mcp__cloudways*__*` tools remain the source of truth if Cloudways adds or renames any.
+- Tool names throughout this skill match the official articles' catalog (see the skill's `references/tools-catalog.md`). The **live** `mcp__cloudways*__*` tools remain the source of truth if Cloudways adds or renames any.
