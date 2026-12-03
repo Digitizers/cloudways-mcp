@@ -1,6 +1,6 @@
 ---
 name: cloudways-mcp
-version: 1.5.5
+version: 1.5.6
 license: MIT
 description: |
   Operational guide for managing Cloudways servers and applications, across one or several Cloudways accounts, via the official Cloudways MCP server (Cloudways' hosted MCP / Remote MCP, per their support docs).
@@ -13,7 +13,7 @@ description: |
 
 Managing Cloudways infrastructure through the Cloudways MCP server.
 
-> **Connection:** This skill targets the **official Cloudways (Remote) MCP** — an MCP hosted by Cloudways at `https://mcp.cloudways.com/mcp/` that you connect to directly. The source of truth for connecting is the **official article**: `support.cloudways.com/en/articles/14654372`. See `references/installation.md`.
+> **Connection:** This skill targets the **official Cloudways (Remote) MCP** — an MCP hosted by Cloudways at `https://mcp.cloudways.com/mcp/` that you connect to directly. The source of truth for connecting is the **official article**: `support.cloudways.com/en/articles/14654372`. See the setup guide (https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md).
 >
 > **Tool names match the official articles.** The tool catalog and workflows in this skill use the official Cloudways MCP tool names (verified against the setup article and the dedicated [tools article](https://support.cloudways.com/en/articles/15798823-cloudways-mcp-server-tools)). Always treat the live `mcp__cloudways*__*` tools as the source of truth if Cloudways changes them (see "Versioning and source of truth" below).
 
@@ -25,13 +25,13 @@ Managing Cloudways infrastructure through the Cloudways MCP server.
 
 | Intent | Load |
 |--------|------|
-| Initial installation/configuration of the MCP server | `references/installation.md` |
+| Initial installation/configuration of the MCP server | setup guide in the repository: https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md |
 | Don't know which tool exists / searching for a tool by name | `references/tools-catalog.md` |
 | Monitoring, status check, bandwidth, analytics | `references/workflows-monitoring.md` |
 | Cache clear, SSL, backup, restart, IP whitelist | `references/workflows-maintenance.md` |
 | New audit / onboarding a new client | `references/workflows-onboarding.md` |
 | Building an automated workflow for n8n/Make/Claude Code | `references/workflows-automation.md` |
-| Multiple Cloudways accounts / multi-account configuration | `references/installation.md` (Multi-account section) |
+| Multiple Cloudways accounts / multi-account configuration | the setup guide, Multi-account section (https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md, in the repository, not in this skill) |
 
 **Load only what's needed.** Maximum 2-3 references per task. If the user just asks "show me my servers", don't load the entire catalog — call `server_list` directly.
 
@@ -140,15 +140,15 @@ Wait for an explicit response. A literal "yes" only = confirmation. Implied cons
 The official MCP is hosted at `https://mcp.cloudways.com/mcp/` and authenticates via two **case-sensitive** HTTP headers:
 
 - `X-Access-Token` — a Cloudways **Access Token** generated in the platform
-- `X-Mcp-Host` — the client identifier (`claude-code` / `claude-desktop`; full list of official values in `references/installation.md`)
+- `X-Mcp-Host` — the client identifier (`claude-code` / `claude-desktop`; full list of official values in the setup guide (https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md))
 
 Tokens are **role-based (RBAC)**: **READ** (look-ups only), **LIMITED** (selected endpoint groups), **FULL ACCESS** (everything, including destructive actions). Start new integrations with READ and escalate only when a connection must write. This platform-level control **complements** (does not replace) this skill's write-confirmation discipline — even FULL ACCESS has no per-tool gating at the MCP layer.
 
-> **Legacy:** the old `X-CW-Email` + `X-CW-Api-Key` API-key headers are deprecated — the API key stops working on **October 15, 2026** — and until migrated such connections retain unrestricted full-account access. Migration: `references/installation.md`.
+> **Legacy:** the old `X-CW-Email` + `X-CW-Api-Key` API-key headers are deprecated — the API key stops working on **October 15, 2026** — and until migrated such connections retain unrestricted full-account access. Migration: the setup guide (https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md).
 
 Treat tokens like passwords and **never print them in responses**. If the user asks to see one, refer them to platform.cloudways.com.
 
-For the full connection, role guidance, and multi-account setup, see `references/installation.md`.
+For the full connection, role guidance, and multi-account setup, see the setup guide (https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md).
 
 ---
 
@@ -162,7 +162,7 @@ mcp__cloudways-clientB__server_list
 mcp__cloudways-internal__server_list
 ```
 
-> The configuration (how multiple accounts are connected — one connection per account, each with its own credentials) is documented in `references/installation.md` section **Multi-account configuration**. The runtime rules are here.
+> The configuration (how multiple accounts are connected — one connection per account, each with its own credentials) is documented in the setup guide (https://github.com/Digitizers/cloudways-mcp/blob/main/docs/installation.md) section **Multi-account configuration**. The runtime rules are here.
 
 ### The golden rule: identify the account before every operation
 
