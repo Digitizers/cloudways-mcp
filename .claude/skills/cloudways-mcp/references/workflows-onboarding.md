@@ -12,7 +12,7 @@ Core scenario: a new client arrives with a site on Cloudways, and you need to bu
 
 Confirm with the client:
 - [ ] API access approved on their side
-- [ ] A **new Access Token** generated for this engagement (READ role for the audit phase; don't reuse tokens their old team held — old tokens should be revoked). One exception: `server_disk_usage_fetch` (Stage 2) is classified W and may be blocked on a READ token — either rely on the cached `monitoring_server_summary`, or scope a LIMITED token that includes it.
+- [ ] A **fresh READ-role connection** set up by the client for this engagement, not one their previous team used. One exception: `server_disk_usage_fetch` (Stage 2) is classified W and may be blocked on READ — rely on the cached `monitoring_server_summary`, or ask for a LIMITED role that includes it.
 - [ ] If there are old team members who don't need access — plan the removal now; as of MCP v1.2 the roster is auditable via `team_member_list` (R) and removal is `team_member_delete` (W! — double-confirm, do it only after the audit)
 
 ---
