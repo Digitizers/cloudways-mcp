@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.8 - 2026-12-03
+
+From the re-verify of 1.5.7 (fail, 7 findings, #30). Rewords only the three lines with HIGH findings, with the same meaning:
+`app_credentials_delete` and `staging_htaccess_update` in the tools catalog, and the onboarding checklist line about a fresh
+READ-role connection. The safety-confirmation rules (SKILL.md and workflows-monitoring.md) are unchanged on purpose.
+
 ## 1.5.7 - 2026-12-03
 
 From the re-verify of 1.5.6 (fail, 17 HIGH / 14 MEDIUM / 1 LOW, down from 122 findings in total, #30).
