@@ -1,5 +1,7 @@
 # Workflows — Automation & Integration
 
+> **User-run documentation.** The shell, curl and setup snippets in this file are examples for the user to review and run in their own environment. They are not executed by the agent as part of this skill.
+
 How to build automations around the Cloudways MCP — connecting to n8n, Make.com, Claude Code, or cron jobs. Suitable for any infrastructure management stack.
 
 > **Basic principle:** The MCP server is first and foremost an interface for Claude. For automation without human-in-the-loop, it's usually **better to call the Cloudways API directly** (curl/n8n HTTP node) rather than going through the MCP. The MCP adds overhead, and in automation it's not necessary.
@@ -196,6 +198,8 @@ In automation via `claude -p` (headless mode), the MCP server keeps working as u
 - There's value in natural language interpretation of the data
 
 **Example: Daily summary in production**
+
+> **Optional, sends data off the server:** the script below posts the report to the Slack incoming webhook in `SLACK_WEBHOOK_URL`. Set that variable only if you want the report in Slack; the report holds server and app status, not credentials.
 
 ```bash
 #!/bin/bash

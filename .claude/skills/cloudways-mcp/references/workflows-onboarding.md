@@ -1,5 +1,7 @@
 # Workflows — Onboarding & Audit (agency client takeover)
 
+> **User-run documentation.** The shell, curl and setup snippets in this file are examples for the user to review and run in their own environment. They are not executed by the agent as part of this skill.
+
 Core scenario: a new client arrives with a site on Cloudways, and you need to build a complete picture — no crashes, no surprises at 3 AM.
 
 > **Guiding principle:** On the first audit, **don't touch anything.** Just read. Full documentation of the current state first. Changes come after you understand the picture and have a structured plan.

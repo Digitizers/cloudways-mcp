@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.5 - 2026-12-03
+
+From `openclaw skills verify` on 1.5.4 (decision: fail, Digitizers/cloudways-mcp#30). The two real findings:
+
+- **Supply chain (Medium):** `qs` 6.16.0 → 6.16.2 in the bridge lockfile (GHSA-6pq8-jhm2-2vcw, DoS in
+  `qs.stringify` with `arrayFormat: 'comma'`). Override bumped and the lockfile regenerated with
+  `npm install --package-lock-only`. `npm audit`: 0.
+- **Description-behavior mismatch:** the skill description now states its network scope, including the
+  optional user-run example in `workflows-automation.md` that posts a report to a Slack incoming
+  webhook (`SLACK_WEBHOOK_URL`). That example is also flagged where it appears.
+- The five workflow/installation references open with a note that their shell, curl and setup snippets
+  are user-run documentation, not steps the agent executes.
+
 ## 1.5.4 - 2026-10-27
 
 Security update of the `mcp-remote` bridge's pinned dependency graph
